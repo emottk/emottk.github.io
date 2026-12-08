@@ -1,0 +1,188 @@
+:root {
+  color-scheme: light;
+  --paper: #f7efe2;
+  --ink: #541d2b;
+  --rule: #bda5a0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: .75rem;
+  left: .75rem;
+  padding: .75rem 1rem;
+  background: var(--paper);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+.masthead {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+  padding-top: clamp(3rem, 7vw, 6.5rem);
+  text-align: center;
+}
+.masthead h1 { margin: 0; }
+.brand { display: inline-block; }
+.wordmark {
+  position: relative;
+  display: block;
+  width: clamp(16rem, 36vw, 23rem);
+  aspect-ratio: 862 / 220;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.wordmark img,
+.wordmark::after {
+  /* Frame the visible artwork within the source's transparent canvas. */
+  position: absolute;
+  width: calc(1215 / 862 * 100%);
+  max-width: none;
+  height: auto;
+  inset-inline-start: calc(-177 / 862 * 100%);
+  inset-block-start: calc(-524 / 220 * 100%);
+}
+@supports (mask-image: url("assets/dirty-water-wordmark.png")) {
+  .wordmark img { opacity: 0; }
+  .wordmark::after {
+    content: "";
+    aspect-ratio: 1;
+    background: var(--ink);
+    mask: url("assets/dirty-water-wordmark.png") center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: clamp(1.35rem, 4vw, 3.65rem);
+  row-gap: .1rem;
+  margin-block: 1.7rem 1.25rem;
+}
+nav a, footer a {
+  padding-block: .75rem;
+  font-size: .875rem;
+  letter-spacing: .08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-decoration-color: transparent;
+}
+nav a[aria-current="page"], nav a:hover, footer a:hover { text-decoration-color: currentColor; }
+
+.gallery, .sections, footer {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+.gallery-frame {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-slide img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: contain;
+}
+
+.gallery-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.gallery-toggle:focus-visible { outline-offset: -3px; }
+
+.sections { margin-top: clamp(2.25rem, 5vw, 4.5rem); }
+.info-section {
+  border-top: 1px solid var(--rule);
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(0rem, 5vw, 4.25rem);
+  scroll-margin-block-start: 1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.info-section h1 {
+  margin: 0 0 1.75rem;
+  color: var(--ink);
+  font: normal clamp(2.25rem, 5vw, 3.5rem)/1.05 Georgia, serif;
+  letter-spacing: -.035em;
+}
+.info-section h2, .menu-list dt {
+  margin: 0;
+  color: var(--ink);
+  font: normal 1.35rem/1.25 Georgia, serif;
+}
+.menu-list, .press { margin: 0; }
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem);
+}
+.menu-list > div {
+  border-bottom: 1px solid var(--rule);
+  padding-block: 1rem;
+}
+.menu-list dd { margin: .3rem 0 0; }
+.seasonal { margin: 1.5rem 0 0; font-style: italic; font-weight: bold; }
+.visit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 6vw, 5rem);
+}
+address { margin-top: .4rem; font-style: normal; }
+table { margin-top: .4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .25rem 0; vertical-align: top; text-align: left; }
+th { padding-right: .8rem; font-weight: normal; }
+.story-copy { max-width: 41rem; }
+.story-copy p:first-child { margin-top: 0; }
+.story-copy p:last-child { margin-bottom: 0; }
+.press a { overflow-wrap: anywhere; }
+.home footer { margin-top: clamp(2.25rem, 5vw, 4.5rem); }
+footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding-block: 1rem 1.5rem;
+}
+
+@media (max-width: 42rem) {
+  .gallery-slide img { aspect-ratio: 1.24; }
+  .menu-list, .visit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 29rem) {
+  nav {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: clamp(.45rem, 2vw, .85rem);
+    margin-top: 1rem;
+    overflow-x: auto;
+  }
+  nav a {
+    flex: 0 0 auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-block: .65rem;
+    font-size: clamp(.6875rem, 3.25vw, .875rem);
+    letter-spacing: .035em;
+    white-space: nowrap;
+  }
+  nav a:focus-visible { outline-offset: -2px; }
+}
